@@ -86,6 +86,9 @@ static void saveState(RomMapperMegaFlashRomScc* rm)
     for (i = 0; i < 4; i++) {
         sprintf(tag, "romMapper%d", i);
         saveStateSet(state, tag, rm->romMapper[i]);
+        /* romMapper is masked to 512 KB, larger flash ROMs need the full page */
+        sprintf(tag, "flashPage%d", i);
+        saveStateSet(state, tag, rm->flashPage[i]);
     }
 
     saveStateSet(state, "sccEnable", rm->sccEnable);
@@ -107,6 +110,8 @@ static void loadState(RomMapperMegaFlashRomScc* rm)
     for (i = 0; i < 4; i++) {
         sprintf(tag, "romMapper%d", i);
         rm->romMapper[i] = saveStateGet(state, tag, 0);
+        sprintf(tag, "flashPage%d", i);
+        rm->flashPage[i] = saveStateGet(state, tag, rm->romMapper[i]);
     }
     
     rm->sccEnable = saveStateGet(state, "sccEnable", 0);
@@ -119,7 +124,7 @@ static void loadState(RomMapperMegaFlashRomScc* rm)
     amdFlashLoadState(rm->flash);
 
     for (i = 0; i < 4; i++) {   
-        mapPage(rm, i, rm->romMapper[i]);
+        mapPage(rm, i, rm->flashPage[i]);
     }    
 }
 

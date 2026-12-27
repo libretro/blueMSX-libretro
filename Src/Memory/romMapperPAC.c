@@ -73,7 +73,7 @@ static void loadState(RomMapperPAC* rm)
         slotMapPage(rm->slot, rm->sslot, rm->startPage, rm->sram, 1, 0);
     }
     else {
-        slotUnmapPage(rm->slot, rm->sslot, rm->startPage);
+        slotMapPage(rm->slot, rm->sslot, rm->startPage, NULL, 0, 0);
     }
 }
 
