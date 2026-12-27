@@ -109,7 +109,7 @@ static void loadState(RomMapperSCCplus* rm)
 
     for (bank = 0; bank < 4; bank++) {   
         if (rm->isMapped[bank]) {
-            slotMapPage(rm->slot, rm->sslot, rm->startPage + bank, rm->romData + 0x2000 * rm->romMapper[bank], 1, 0);
+            slotMapPage(rm->slot, rm->sslot, rm->startPage + bank, rm->romData + 0x2000 * (rm->romMapper[bank] & rm->mapperMask), 1, 0);
         }
         else {
             slotMapPage(rm->slot, rm->sslot, rm->startPage + bank, rm->romData + 0x20000, 1, 0);

@@ -194,6 +194,7 @@ void amdFlashSaveState(AmdFlash* rm)
     }
 
     saveStateSet(state, "cmdIdx",   rm->cmdIdx);
+    saveStateSet(state, "state",    rm->state);
 
     saveStateClose(state);
 }
@@ -212,6 +213,7 @@ void amdFlashLoadState(AmdFlash* rm)
     }
 
     rm->cmdIdx = saveStateGet(state, "cmdIdx", 0);
+    rm->state  = saveStateGet(state, "state", ST_IDLE);
 
     saveStateClose(state);
 }
